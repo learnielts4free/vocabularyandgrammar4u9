@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Tương Tác - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Quicksand:wght=500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8854C0;
+            --secondary-color: #FDCB6E;
+            --accent-color: #00C9A7;
+            --correct-color: #00D26A;
+            --wrong-color: #FF4757;
+            --text-dark: #2D3436;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            position: relative;
+            padding: 20px 10px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.18;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M12 12l2 2-2 2-2-2zm20 8c2 0 3-1 3-3s-1-3-3-3-3 1-3 3 1 3 3 3zm15 5l2 3 3 2-3 2-2 3-2-3-3-2 3-2zm-6 20c1.5 0 2.5-1 2.5-2.5S32.5 30 31 30s-2.5 1-2.5 2.5 1 2.5 2.5 2.5zM10 45l2 2-2 2-2-2z'/%3E%3Ccircle cx='50' cy='10' r='2'/%3E%3Ccircle cx='10' cy='50' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            animation: floatingPattern 25s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatingPattern {
+            from { background-position: 0 0; }
+            to { background-position: 600px 600px; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.1);
+        }
+
+        header h2 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .alert-box {
+            background: #FFEAA7;
+            border: 3px solid #FDCB6E;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 0 #E17055;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .alert-title {
+            color: #D63031;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 900;
+        }
+
+        .section-title {
+            background: #FF7675;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 15px;
+            margin: 25px 0 12px 0;
+            display: inline-block;
+            font-weight: 900;
+            box-shadow: 0 4px 0 #D63031;
+            font-size: 1.1rem;
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media(min-width: 576px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #E2E8F0;
+            border-radius: 15px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 4px 0 #E2E8F0;
+            transition: transform 0.1s ease, background-color 0.2s ease;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #CBD5E1;
+            background-color: #F8FAFC;
+        }
+
+        .option-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #CBD5E1;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            color: white !important;
+            border-color: #00B359 !important;
+            box-shadow: 0 4px 0 #00803F !important;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-color) !important;
+            color: white !important;
+            border-color: #E11D48 !important;
+            box-shadow: 0 4px 0 #9F1239 !important;
+        }
+
+        .option-btn.disabled {
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            margin-top: 15px;
+            background: #F8FAFC;
+            border-left: 6px solid var(--primary-color);
+            border-radius: 0 15px 15px 0;
+            padding: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .explanation-box.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .exp-section {
+            margin-bottom: 8px;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            color: #1E293B;
+            border-bottom: 1px dashed #CBD5E1;
+            padding-bottom: 2px;
+            margin-bottom: 4px;
+        }
+
+        .exp-highlight {
+            color: #2563EB;
+            font-weight: 700;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake { animation: shake 0.4s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .submit-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .btn-submit {
+            background: #FF7675;
+            color: white;
+            border: none;
+            padding: 14px 45px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #D63031;
+            transition: all 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #D63031;
+        }
+
+        .btn-submit:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #D63031;
+        }
+
+        .result-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            display: none;
+        }
+
+        .result-content {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 460px;
+            width: 90%;
+            text-align: center;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+        }
+
+        .result-score {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .result-comment {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn-close-result {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #00A387;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h2>Giáo viên tạo: Ms Lê Hằng English</h2>
+        </header>
+
+        <div class="alert-box">
+            <span class="alert-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</span>
+            Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+            Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+            <span style="color: #00C9A7; display:block; margin-top:5px;">* Kéo tới đâu, làm tới đó! *</span>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Tải dữ liệu các bài tập hoàn toàn tự động -->
+        </div>
+
+        <div class="submit-container">
+            <button type="button" class="btn-submit" onclick="gradeEntireQuiz()">NỘP BÀI</button>
+        </div>
+    </div>
+
+    <div class="result-overlay" id="result-modal">
+        <div class="result-content">
+            <div class="result-score" id="score-text">0/0</div>
+            <div class="result-comment" id="comment-text"></div>
+            <button class="btn-close-result" onclick="closeResultModal()">Xem lại bài học</button>
+        </div>
+    </div>
+
+    <script>
+        // --- HỆ THỐNG ÂM THANH TỰ ĐỘNG ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+            }
+        }
+
+        // --- CƠ SỞ DỮ LIỆU ĐỀ BÀI (100% TOÀN VẸN - CHUYỂN TỰ LUẬN THÀNH TRẮC NGHIỆM ABCD ĐỂ CHẤM ĐIỂM TỨC THÌ) ---
+        const quizData = [
+            // EXERCISE 4
+            { id: 1, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "At this time last year, they ____________ this stadium. (build)", options: [{text:"A. built",isCorrect:false},{text:"B. were building",isCorrect:true},{text:"C. was building",isCorrect:false},{text:"D. are building",isCorrect:false}], explanation: { translation: "Vào thời điểm này năm ngoái, họ đang xây dựng sân vận động này.", options: "A. built (quá khứ đơn); B. were building (quá khứ tiếp diễn số nhiều); C. was building (quá khứ tiếp diễn số ít); D. are building (hiện tại tiếp diễn).", reason: "Có trạng ngữ chỉ thời gian cụ thể trong quá khứ 'At this time last year' (vào thời điểm này năm ngoái) -> ta chia thì Quá khứ tiếp diễn. Chủ ngữ 'they' là số nhiều nên chọn 'were building'.", wrongReason: "built dùng cho hành động đã kết thúc không có giờ cụ thể; was building sai hòa hợp chủ ngữ số nhiều; are building sai mốc thời gian quá khứ." } },
+            { id: 2, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "I ____________ my motorbike very fast when James called me. (drive)", options: [{text:"A. drove",isCorrect:false},{text:"B. am driving",isCorrect:false},{text:"C. was driving",isCorrect:true},{text:"D. were driving",isCorrect:false}], explanation: { translation: "Tớ đang lái xe máy rất nhanh thì James gọi điện cho tớ.", options: "A. drove (quá khứ đơn); B. am driving (hiện tại tiếp diễn); C. was driving (quá khứ tiếp diễn ngôi số ít); D. were driving (quá khứ tiếp diễn ngôi số nhiều).", reason: "Diễn tả một hành động đang xảy ra trong quá khứ (đang lái xe) thì một hành động khác xen ngang vào (James gọi - chia quá khứ đơn 'called'). Chủ ngữ 'I' đi với 'was' trong thì quá khứ tiếp diễn -> 'was driving'.", wrongReason: "drove không thể hiện được tính kéo dài của hành động nền; am driving sai mốc thời gian; were driving không đi với chủ ngữ ngôi thứ nhất số ít 'I'." } },
+            { id: 3, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "I ____________ with Hannah while Mr. Henry ____________ the lesson yesterday. (chat/teach)", options: [{text:"A. chatted / taught",isCorrect:false},{text:"B. was chatting / was teaching",isCorrect:true},{text:"C. am chatting / is teaching",isCorrect:false},{text:"D. was chatting / taught",isCorrect:false}], explanation: { translation: "Tớ đang tán gẫu với Hannah trong khi thầy Henry đang giảng bài ngày hôm qua.", options: "A. dạng quá khứ đơn; B. dạng quá khứ tiếp diễn song song; C. dạng hiện tại tiếp diễn; D. dạng phối hợp đơn và tiếp diễn.", reason: "Liên từ 'while' (trong khi) dùng để diễn tả hai hành động xảy ra đồng thời, song song với nhau tại một thời điểm trong quá khứ ('yesterday'). Do đó cả hai vế đều phải chia Quá khứ tiếp diễn: 'was chatting' và 'was teaching'.", wrongReason: "Các phương án khác không phản ánh đúng tính chất song hành kéo dài của hai hành động được liên kết bởi 'while'." } },
+            { id: 4, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "My brother ____________ TV when I got home. (watch)", options: [{text:"A. watched",isCorrect:false},{text:"B. was watching",isCorrect:true},{text:"C. is watching",isCorrect:false},{text:"D. were watching",isCorrect:false}], explanation: { translation: "Anh trai tớ đang xem ti vi thì tớ về đến nhà.", options: "A. watched (quá khứ đơn); B. was watching (quá khứ tiếp diễn số ít); C. is watching (hiện tại tiếp diễn); D. were watching (quá khứ tiếp diễn số nhiều).", reason: "Hành động đang xảy ra trong quá khứ là xem ti vi thì hành động tớ về nhà (got home - quá khứ đơn) xen vào. Chủ ngữ 'My brother' (số ít) đi với 'was watching'.", wrongReason: "watched không chỉ hành động đang diễn ra; is watching sai dòng thời gian quá khứ; were watching sai hòa hợp chủ ngữ số ít." } },
+            { id: 5, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "At this time last night, I ____________ for my husband's birthday party. (prepare)", options: [{text:"A. prepared",isCorrect:false},{text:"B. was preparing",isCorrect:true},{text:"C. were preparing",isCorrect:false},{text:"D. am preparing",isCorrect:false}], explanation: { translation: "Vào thời điểm này tối qua, tớ đang chuẩn bị cho tiệc sinh nhật của chồng tớ.", options: "A. prepared (quá khứ đơn); B. was preparing (quá khứ tiếp diễn số ít); C. were preparing (quá khứ tiếp diễn số nhiều); D. am preparing (hiện tại tiếp diễn).", reason: "Cụm thời gian chính xác 'At this time last night' (vào giờ này tối qua) là dấu hiệu bắt buộc của thì Quá khứ tiếp diễn. Chủ ngữ 'I' đi với 'was preparing'.", wrongReason: "Các đáp án khác chia sai thì hoặc không phù hợp với chủ ngữ số ít 'I' trong ngữ cảnh mốc thời gian quá khứ cụ thể." } },
+            { id: 6, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "What ____________ you ____________ at 7 pm last Monday? (do)", options: [{text:"A. did / do",isCorrect:false},{text:"B. were / doing",isCorrect:true},{text:"C. was / doing",isCorrect:false},{text:"D. are / doing",isCorrect:false}], explanation: { translation: "Bạn đang làm gì vào lúc 7 giờ tối thứ Hai tuần trước?", options: "A. did / do (quá khứ đơn); B. were / doing (quá khứ tiếp diễn với you); C. was / doing (quá khứ tiếp diễn với số ít); D. are / doing (hiện tại tiếp diễn).", reason: "Thời điểm cụ thể 'at 7 pm last Monday' yêu cầu chia thì Quá khứ tiếp diễn dưới dạng câu hỏi: Wh-word + was/were + S + V-ing? Chủ ngữ 'you' đi với trợ động từ 'were' -> 'were you doing'.", wrongReason: "did / do dùng cho câu hỏi hành động tổng thể; was sai chủ ngữ; are sai hệ thời gian." } },
+            { id: 7, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "Where ____________ you ____________ when I saw you last weekend? (go)", options: [{text:"A. did / go",isCorrect:false},{text:"B. was / going",isCorrect:false},{text:"C. were / going",isCorrect:true},{text:"D. are / going",isCorrect:false}], explanation: { translation: "Bạn đang đi đâu thế khi tớ nhìn thấy bạn vào cuối tuần trước?", options: "A. did / go (quá khứ đơn); B. was / going (chia sai tobe); C. were / going (quá khứ tiếp diễn chuẩn với you); D. are / going (hiện tại tiếp diễn).", reason: "Mệnh đề 'when I saw you' chỉ hành động xen ngang ở quá khứ đơn, hành động chính là hành động đang di chuyển diễn ra tại thời điểm đó nên dùng Quá khứ tiếp diễn. Đi với chủ ngữ 'you' là 'were going'.", wrongReason: "did / go không diễn tả tính tiếp diễn kéo dài; was sai ngữ pháp; are sai thì." } },
+            { id: 8, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "They ____________ to church when I met them yesterday. (not go)", options: [{text:"A. didn't go",isCorrect:false},{text:"B. weren't going",isCorrect:true},{text:"C. wasn't going",isCorrect:false},{text:"D. don't go",isCorrect:false}], explanation: { translation: "Họ đang không trên đường đi đến nhà thờ khi tớ bắt gặp họ ngày hôm qua.", options: "A. didn't go (quá khứ đơn phủ định); B. weren't going (quá khứ tiếp diễn phủ định số nhiều); C. wasn't going (quá khứ tiếp diễn phủ định số ít); D. don't go (hiện tại đơn phủ định).", reason: "Hành động xen ngang là 'I met them yesterday' (quá khứ đơn). Hành động nền đang diễn ra lúc đó phải chia Quá khứ tiếp diễn ở dạng phủ định. Chủ ngữ 'They' số nhiều đi với 'weren't going'.", wrongReason: "didn't go không diễn tả được quá trình đang di chuyển; wasn't going sai chủ ngữ; don't go sai thì." } },
+            { id: 9, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "My mother ____________ the housework when our grandparents came home. (not do)", options: [{text:"A. didn't do",isCorrect:false},{text:"B. wasn't doing",isCorrect:true},{text:"C. weren't doing",isCorrect:false},{text:"D. isn't doing",isCorrect:false}], explanation: { translation: "Mẹ tớ đang không làm việc nhà khi ông bà về đến nhà.", options: "A. didn't do (quá khứ đơn); B. wasn't doing (quá khứ tiếp diễn số ít); C. weren't doing (quá khứ tiếp diễn số nhiều); D. isn't doing (hiện tại phủ định).", reason: "Hành động ông bà đột ngột về nhà 'came home' (quá khứ đơn) xen vào hành động nền đang diễn ra/không diễn ra của mẹ. Chủ ngữ 'My mother' số ít đi với dạng phủ định 'wasn't doing'.", wrongReason: "didn't do sai bản chất phối thì kéo dài; weren't doing sai chủ ngữ; isn't doing sai mốc thời gian quá khứ." } },
+            { id: 10, section: "Exercise 4: Write the correct form of the verbs in the past continuous.", question: "Ms. Stacey ____________ books while her children ____________ football yesterday afternoon. (read) (play)", options: [{text:"A. read / played",isCorrect:false},{text:"B. was reading / were playing",isCorrect:true},{text:"C. is reading / are playing",isCorrect:false},{text:"D. was reading / played",isCorrect:false}], explanation: { translation: "Cô Stacey đang đọc sách trong khi các con của cô ấy đang chơi đá bóng vào chiều hôm qua.", options: "A. dạng quá khứ đơn; B. dạng quá khứ tiếp diễn song hành; C. dạng hiện tại tiếp diễn; D. dạng phối hợp lệch thì.", reason: "Sự xuất hiện của liên từ 'while' kết hợp mốc thời gian quá khứ 'yesterday afternoon' cho biết hai hành động này diễn ra song song cùng lúc. 'Ms. Stacey' số ít đi với 'was reading', 'her children' số nhiều đi với 'were playing'.", wrongReason: "Các đáp án còn lại vi phạm quy tắc phối thì song hành tiếp diễn quá khứ hoặc chia sai chủ ngữ số ít/số nhiều." } },
+            
+            // EXERCISE 5
+            { id: 11, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "Tom ____________ the news when I ____________. (watch) (arrive)", options: [{text:"A. watched / arrived",isCorrect:false},{text:"B. was watching / arrived",isCorrect:true},{text:"C. watched / was arriving",isCorrect:false},{text:"D. is watching / arrive",isCorrect:false}], explanation: { translation: "Tom đang xem bản tin thời sự thì tớ đến.", options: "A. quá khứ đơn / quá khứ đơn; B. quá khứ tiếp diễn / quá khứ đơn; C. quá khứ đơn / quá khứ tiếp diễn; D. hiện tại tiếp diễn / hiện tại đơn.", reason: "Hành động xem tin tức của Tom đang diễn ra (chia quá khứ tiếp diễn: 'was watching') thì bị hành động tớ đến xen ngang vào (chia quá khứ đơn: 'arrived'). Quy tắc khi có 'when'.", wrongReason: "Các đáp án khác không thể hiện đúng bản chất hành động đang diễn ra bị hành động ngắn khác cắt ngang trong quá khứ." } },
+            { id: 12, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "We ____________ the TV while we ____________ into the new house. (break) (move)", options: [{text:"A. broke / were moving",isCorrect:true},{text:"B. were breaking / moved",isCorrect:false},{text:"C. broke / moved",isCorrect:false},{text:"D. break / move",isCorrect:false}], explanation: { translation: "Chúng tớ đã làm vỡ chiếc ti vi trong khi chúng tớ đang chuyển vào ngôi nhà mới.", options: "A. quá khứ đơn / quá khứ tiếp diễn; B. quá khứ tiếp diễn / quá khứ đơn; C. hai động từ đều quá khứ đơn; D. hai động từ hiện tại đơn.", reason: "Hành động chuyển nhà là hành động nền, kéo dài thời gian nên đi sau 'while' chia quá khứ tiếp diễn -> 'were moving'. Hành động làm vỡ ti vi xảy ra bất chợt, mang tính tức thời xen vào nên chia quá khứ đơn -> 'broke'.", wrongReason: "Nếu chia ngược lại ở câu B sẽ tạo ra nghĩa phi lý là hành động làm vỡ tivi diễn ra trong một quá trình dài lâu." } },
+            { id: 13, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "Mai ____________ her hat when I ____________ her. (not wear) (meet)", options: [{text:"A. didn't wear / met",isCorrect:false},{text:"B. was not wearing / met",isCorrect:true},{text:"C. wasn't wearing / was meeting",isCorrect:false},{text:"D. doesn't wear / meet",isCorrect:false}], explanation: { translation: "Mai đang không đội mũ khi tớ tình cờ gặp cậu ấy.", options: "A. quá khứ đơn / quá khứ đơn; B. quá khứ tiếp diễn phủ định / quá khứ đơn; C. quá khứ tiếp diễn / quá khứ tiếp diễn; D. thời hiện tại.", reason: "Hành động bắt gặp 'met' diễn ra tức thời (quá khứ đơn). Tại thời điểm gặp gỡ đó, trạng thái nền kéo dài của Mai là không đội mũ nên ta chia quá khứ tiếp diễn -> 'was not wearing'.", wrongReason: "meet là động từ chỉ khoảnh khắc nhận ra, không chia dạng tiếp diễn kéo dài; câu D sai hoàn toàn về hệ thời gian." } },
+            { id: 14, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "I ____________ to school yesterday because I was ill. (not go)", options: [{text:"A. wasn't going",isCorrect:false},{text:"B. didn't go",isCorrect:true},{text:"C. don't go",isCorrect:false},{text:"D. hadn't gone",isCorrect:false}], explanation: { translation: "Tớ đã không đi học ngày hôm qua bởi vì tớ bị ốm.", options: "A. wasn't going (quá khứ tiếp diễn); B. didn't go (quá khứ đơn phủ định); C. don't go (hiện tại đơn); D. hadn't gone (quá khứ hoàn thành).", reason: "Có trạng từ thời gian quá khứ xác định rõ ràng là 'yesterday' (hôm qua), diễn tả một sự việc diễn ra và kết thúc trọn vẹn trong quá khứ, ta dùng thì Quá khứ đơn -> dạng phủ định mượn trợ động từ 'didn't go'.", wrongReason: "Không có mốc giờ cụ thể hay hành động song song để chia tiếp diễn, nên loại phương án 'wasn't going'." } },
+            { id: 15, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "____________ the sports programme last night? (you/see)", options: [{text:"A. Were you seeing",isCorrect:false},{text:"B. Did you see",isCorrect:true},{text:"C. Do you see",isCorrect:false},{text:"D. Have you seen",isCorrect:false}], explanation: { translation: "Bạn có xem chương trình thể thao tối hôm qua không?", options: "A. câu hỏi quá khứ tiếp diễn; B. câu hỏi quá khứ đơn; C. câu hỏi hiện tại đơn; D. câu hỏi hiện tại hoàn thành.", reason: "Dấu hiệu 'last night' (tối qua) chỉ sự việc đã hoàn thành kết thúc trong quá khứ. Hơn nữa, động từ giác quan 'see' không dùng ở thì tiếp diễn trong ngữ cảnh này để nói về việc xem một chương trình. Công thức quá khứ đơn: Did + S + V nguyên mẫu? -> 'Did you see'.", wrongReason: "Were you seeing sai quy tắc động từ trạng thái cảm giác; Do và Have sai lệch dấu hiệu thời gian." } },
+            { id: 16, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "My mum ____________ the channel while I ____________ a good film. (change) (watch)", options: [{text:"A. changed / was watching",isCorrect:true},{text:"B. was changing / watched",isCorrect:false},{text:"C. changed / watched",isCorrect:false},{text:"D. changes / am watching",isCorrect:false}], explanation: { translation: "Mẹ tớ đã chuyển kênh ti vi trong khi tớ đang xem một bộ phim hay.", options: "A. quá khứ đơn / quá khứ tiếp diễn; B. quá khứ tiếp diễn / quá khứ đơn; C. quá khứ đơn / quá khứ đơn; D. hiện tại.", reason: "Hành động tớ đang xem phim là hành động nền kéo dài diễn ra sau liên từ 'while' nên chia quá khứ tiếp diễn -> 'was watching'. Hành động mẹ chuyển kênh bất chợt xen ngang cắt đứt việc xem phim nên chia quá khứ đơn -> 'changed'.", wrongReason: "Sắp xếp ngược thì ở đáp án B khiến câu mang nghĩa mẹ chuyển kênh rất lâu rồi tớ mới nhìn thấy phim, sai logic hội thoại." } },
+            { id: 17, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "Lan ____________ her glass while she ____________ lunch. (drop) (have)", options: [{text:"A. dropped / was having",isCorrect:true},{text:"B. was dropping / had",isCorrect:false},{text:"C. dropped / had",isCorrect:false},{text:"D. drops / is having",isCorrect:false}], explanation: { translation: "Lan đã làm rơi chiếc ly của mình trong khi cậu ấy đang ăn trưa.", options: "A. quá khứ đơn / quá khứ tiếp diễn; B. quá khứ tiếp diễn / quá khứ đơn; C. quá khứ đơn / quá khứ đơn; D. hiện tại.", reason: "Việc ăn trưa là hành động kéo dài liên tục làm nền -> chia quá khứ tiếp diễn sau 'while' ('was having'). Việc làm rơi chiếc ly xảy ra đột ngột vô tình -> chia quá khứ đơn ('dropped').", wrongReason: "Làm rơi ly (drop) diễn ra trong tích tắc nên không thể dùng thì tiếp diễn kéo dài 'was dropping'." } },
+            { id: 18, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "It ____________ when we ____________ at the cinema. (rain) (arrive)", options: [{text:"A. rained / arrived",isCorrect:false},{text:"B. was raining / arrived",isCorrect:true},{text:"C. rained / were arriving",isCorrect:false},{text:"D. is raining / arrive",isCorrect:false}], explanation: { translation: "Trời đang mưa lúc chúng tớ đến rạp chiếu phim.", options: "A. quá khứ đơn / quá khứ đơn; B. quá khứ tiếp diễn / quá khứ đơn; C. quá khứ đơn / quá khứ tiếp diễn; D. hệ hiện tại.", reason: "Trời mưa là một trạng thái thời tiết có tính kéo dài liên tục từ trước đó làm nền -> chia quá khứ tiếp diễn 'was raining'. Việc nhóm bạn bước chân tới rạp là hành động ngắn đến sau chen vào -> chia quá khứ đơn 'arrived'.", wrongReason: "arriving chia tiếp diễn là sai vì hành động đến nơi không mang tính kéo dài lê thê làm nền cho thời tiết." } },
+            { id: 19, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "You ____________ when the film ____________! (cry) (finish)", options: [{text:"A. cried / finished",isCorrect:false},{text:"B. were crying / finished",isCorrect:true},{text:"C. cried / was finishing",isCorrect:false},{text:"D. are crying / finishes",isCorrect:false}], explanation: { translation: "Cậu đang khóc sướt mướt đúng lúc bộ phim kết thúc đấy nhé!", options: "A. quá khứ đơn / quá khứ đơn; B. quá khứ tiếp diễn / quá khứ đơn; C. quá khứ đơn / quá khứ tiếp diễn; D. hệ hiện tại.", reason: "Khóc là hành động có tính chất kéo dài liên tục, bộ phim kết thúc (finished - hành động ngắn đột ngột) thì thấy đối phương vẫn đang trong trạng thái khóc lóc. Chủ ngữ 'You' đi với 'were crying'.", wrongReason: "finish chia tiếp diễn ở vế sau là sai bản chất của động từ kết thúc." } },
+            { id: 20, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "They ____________ while their parents ____________ the news. (go out) (watch)", options: [{text:"A. went out / were watching",isCorrect:true},{text:"B. were going out / watched",isCorrect:false},{text:"C. went out / watched",isCorrect:false},{text:"D. go out / are watching",isCorrect:false}], explanation: { translation: "Họ đã đi ra ngoài chơi trong khi bố mẹ họ đang xem tivi.", options: "A. quá khứ đơn / quá khứ tiếp diễn; B. quá khứ tiếp diễn / quá khứ đơn; C. hai vế đều quá khứ đơn; D. hệ hiện tại.", reason: "Hành động bố mẹ xem thời sự có tính kéo dài làm nền sau từ 'while' -> chia quá khứ tiếp diễn 'were watching'. Hành động các con lén lút hoặc đi ra ngoài chơi xen ngang -> chia quá khứ đơn 'went out'.", wrongReason: "Sắp xếp ngược thì ở đáp án B không phù hợp logic hành động nền và hành động ngắn cắt ngang." } },
+            { id: 21, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "She ____________ when the man ____________ her photo. (not smile) (take)", options: [{text:"A. didn't smile / took",isCorrect:false},{text:"B. was not smiling / took",isCorrect:true},{text:"C. wasn't smiling / was taking",isCorrect:false},{text:"D. doesn't smile / takes",isCorrect:false}], explanation: { translation: "Cô ấy đang không mỉm cười khi người đàn ông chụp ảnh cô ấy.", options: "A. quá khứ đơn / quá khứ đơn; B. quá khứ tiếp diễn phủ định / quá khứ đơn; C. quá khứ tiếp diễn / quá khứ tiếp diễn; D. hệ hiện tại.", reason: "Hành động bấm máy chụp ảnh tách một cái diễn ra cực ngắn xen vào -> chia quá khứ đơn 'took'. Tại khoảnh khắc bấm máy đó, cô ấy đang duy trì trạng thái khuôn mặt không cười -> chia quá khứ tiếp diễn 'was not smiling'.", wrongReason: "took chia dạng tiếp diễn ở câu C là sai bản chất hành động bấm máy nhiếp ảnh." } },
+            { id: 22, section: "Exercise 5: Complete the sentences using the past simple or the past continuous form of the verbs in brackets.", question: "The actors ____________ on stage while the presenter ____________. (come) (talk)", options: [{text:"A. came / talked",isCorrect:false},{text:"B. came / was talking",isCorrect:true},{text:"C. were coming / talked",isCorrect:false},{text:"D. come / is talking",isCorrect:false}], explanation: { translation: "Các diễn viên bước ra sân khấu trong khi người dẫn chương trình đang phát biểu.", options: "A. quá khứ đơn / quá khứ đơn; B. quá khứ đơn / quá khứ tiếp diễn; C. quá khứ tiếp diễn / quá khứ đơn; D. hiện tại.", reason: "Hành động người dẫn chương trình nói liên tục là hành động nền diễn ra sau chữ 'while' -> chia quá khứ tiếp diễn 'was talking'. Các diễn viên bất ngờ bước ra xuất hiện cắt ngang -> chia quá khứ đơn 'came'.", wrongReason: "Các đáp án khác không thể hiện sự kết hợp chuẩn giữa hành động nền lâu dài và hành động cắt ngang bất ngờ." } },
+
+            // EXERCISE 6
+            { id: 23, section: "Exercise 6: Fill in the gaps with the correct form. Use the verbs in brackets", question: "I wish the weather ____________ better here in summer but there's nothing we can do about it. (be)", options: [{text:"A. is",isCorrect:false},{text:"B. was",isCorrect:false},{text:"C. were",isCorrect:true},{text:"D. will be",isCorrect:false}], explanation: { translation: "Ước gì thời tiết ở đây vào mùa hè tốt hơn nhưng chúng ta chẳng thể làm gì được.", options: "A. is: hiện tại đơn; B. was: quá khứ đơn số ít; C. were: quá khứ giả định dùng cho mọi ngôi; D. will be: tương lai.", reason: "Cấu trúc câu ước ở hiện tại diễn tả mong ước trái với thực tế hiện tại: S + wish + S + V2/ed (tobe chia thành 'were' cho tất cả các ngôi chủ ngữ). Do đó, từ cần điền chuẩn ngữ pháp học thuật là 'were'.", wrongReason: "is không lùi thì; was thường chỉ dùng trong văn nói thân mật, văn viết học thuật lớp 9 bắt buộc dùng 'were'; will be sai công thức ước hiện tại." } },
+            { id: 24, section: "Exercise 6: Fill in the gaps with the correct form. Use the verbs in brackets", question: "I wish I ____________ a bigger car. Mine is too small. (have)", options: [{text:"A. have",isCorrect:false},{text:"B. had",isCorrect:true},{text:"C. has",isCorrect:false},{text:"D. am having",isCorrect:false}], explanation: { translation: "Ước gì tớ có một chiếc xe ô tô lớn hơn. Xe của tớ nhỏ quá.", options: "A. have (nguyên mẫu); B. had (v2 của have); C. has (số ít); D. am having (tiếp diễn).", reason: "Thực tế hiện tại xe của tớ đang nhỏ ('Mine is too small'). Điều ước trái ngược với hiện thực bắt buộc phải lùi một thì về Quá khứ đơn. V2 của động từ 'have' là 'had'.", wrongReason: "have và has giữ nguyên hiện tại là sai cấu trúc câu ước; am having không đúng quy tắc lùi thì giả định." } },
+            { id: 25, section: "Exercise 6: Fill in the gaps with the correct form. Use the verbs in brackets", question: "I wish someone ____________ that phone. It's been ringing for ages. (answer)", options: [{text:"A. answers",isCorrect:false},{text:"B. answered",isCorrect:true},{text:"C. is answering",isCorrect:false},{text:"D. will answer",isCorrect:false}], explanation: { translation: "Ước gì có ai đó trả lời chiếc điện thoại kia đi. Nó kêu chuông suốt từ nãy đến giờ rồi.", options: "A. answers (hiện tại); B. answered (quá khứ đơn lùi thì); C. is answering (hiện tại tiếp diễn); D. will answer (tương lai).", reason: "Điện thoại đang reo liên tục ở hiện tại và chưa có ai nhấc máy. Câu ước trái với thực trạng hiện tại yêu cầu động từ 'answer' phải lùi về dạng quá khứ đơn V2 -> 'answered'.", wrongReason: "answers, is answering, will answer đều không tuân thủ quy tắc lùi thì giả định của cấu trúc 'S + wish'." } },
+            { id: 26, section: "Exercise 6: Fill in the gaps with the correct form. Use the verbs in brackets", question: "I wish you ____________ so fast. You are making me angry. (not drive)", options: [{text:"A. don't drive",isCorrect:false},{text:"B. didn't drive",isCorrect:true},{text:"C. wasn't driving",isCorrect:false},{text:"D. wouldn't drive",isCorrect:false}], explanation: { translation: "Ước gì bạn không lái xe nhanh như thế. Bạn đang làm tớ tức giận đấy.", options: "A. don't drive (hiện tại phủ định); B. didn't drive (quá khứ đơn phủ định); C. wasn't driving (tiếp diễn); D. wouldn't drive (ước tương lai/chỉ sự phàn nàn hành vi). Ở đây xét form gốc lùi thì hiện tại đơn thành quá khứ đơn, đáp án chuẩn ngữ pháp biến đổi động từ thường là 'didn't drive'.", reason: "Thực tế người kia đang lái xe rất nhanh ('You are making me angry'). Câu ước trái thực tế hiện tại mượn trợ động từ phủ định ở quá khứ đơn: didn't + V nguyên mẫu -> 'didn't drive'.", wrongReason: "don't drive chưa lùi thì; các phương án còn lại không bám sát form biến đổi động từ thường trong bài tập chia thì quá khứ giả định cơ bản." } },
+            { id: 27, section: "Exercise 6: Fill in the gaps with the correct form. Use the verbs in brackets", question: "I wish I ____________ a new computer now. Mine is broken. (can buy)", options: [{text:"A. can buy",isCorrect:false},{text:"B. could buy",isCorrect:true},{text:"C. will buy",isCorrect:false},{text:"D. bought",isCorrect:false}], explanation: { translation: "Ước gì bây giờ tớ có thể mua một chiếc máy tính mới. Máy của tớ bị hỏng rồi.", options: "A. can buy (hiện tại); B. could buy (quá khứ giả định của can); C. will buy (tương lai); D. bought (quá khứ của buy).", reason: "Từ gợi ý trong ngoặc chứa động từ khuyết thiếu 'can'. Khi áp dụng vào câu ước ở hiện tại (nhận biết bằng từ 'now'), ta phải lùi động từ 'can' thành dạng quá khứ giả định là 'could' -> 'could buy'.", wrongReason: "can buy vi phạm quy tắc lùi thì; will buy sai công thức; bought đánh mất động từ khuyết thiếu 'can' của đề bài yêu cầu." } },
+            { id: 28, section: "Exercise 6: Fill in the gaps with the correct form. Use the verbs in brackets", question: "It takes me two hours to go to school every day. I wish I ____________ somewhere nearer. (live)", options: [{text:"A. live",isCorrect:false},{text:"B. lives",isCorrect:false},{text:"C. lived",isCorrect:true}], explanation: { translation: "Tớ mất hai tiếng đồng hồ để đi học mỗi ngày. Ước gì tớ sống ở nơi nào đó gần hơn.", options: "A. live (hiện tại số nhiều); B. lives (hiện tại số ít); C. lived (quá khứ đơn lùi thì).", reason: "Thực tế hiện tại tớ đang ở xa trường nên mới mất 2 tiếng đi lại hàng ngày. Mong ước trái ngược hiện thực yêu cầu động từ thường 'live' lùi về quá khứ đơn cột 2 -> 'lived'.", wrongReason: "live và lives giữ nguyên hiện tại đơn là hoàn toàn sai công thức giả định câu ước trái thực tế." } },
+            { id: 29, section: "Exercise 6: Fill in the gaps with the correct form. Use the verbs in brackets", question: "I wish my daughter ____________ her room more often. (tidy)", options: [{text:"A. tidies",isCorrect:false},{text:"B. tidied",isCorrect:true},{text:"C. tidy",isCorrect:false}], explanation: { translation: "Ước gì con gái tớ dọn dẹp phòng của nó thường xuyên hơn.", options: "A. tidies (hiện tại đơn số ít); B. tidied (quá khứ đơn biến đổi từ đuôi -y); C. tidy (nguyên mẫu).", reason: "Đây là câu phàn nàn phỏng ước về một hiện trạng không dọn dẹp phòng thường xuyên ở hiện tại. Động từ thường 'tidy' (kết thúc bằng phụ âm + y) đổi thành 'i' ngắn rồi thêm -ed thành 'tidied' theo quy tắc lùi thì quá khứ đơn.", wrongReason: "tidies và tidy giữ ở hiện tại không đúng quy chuẩn công thức mệnh đề sau wish." } },
+            { id: 30, section: "Exercise 6: Fill in the gaps with the correct form. Use the verbs in brackets", question: "I wish I ____________ people with the same interests. (can meet)", options: [{text:"A. can meet",isCorrect:false},{text:"B. could meet",isCorrect:true},{text:"C. met",isCorrect:false}], explanation: { translation: "Ước gì tớ có thể gặp gỡ những người có cùng sở thích.", options: "A. can meet (chưa lùi); B. could meet (lùi khuyết thiếu thành công); C. met (mất chữ can).", reason: "Đề bài cho động từ khuyết thiếu kết hợp 'can meet'. Khi viết mệnh đề giả định đi sau wish, động từ khuyết thiếu 'can' bắt buộc phải được lùi thì biến đổi thành 'could'. Do đó đáp án là 'could meet'.", wrongReason: "can meet sai ngữ pháp câu ước; met không giữ đúng từ gốc gợi ý của bài tập." } },
+
+            // EXERCISE 7
+            { id: 31, section: "Exercise 7: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s) in each of the following questions.", question: "I love looking at old photos because they remind me of the <u>wonderful</u> times I had with my family and friends.", options: [{text:"A. efficient",isCorrect:false},{text:"B. magnificent",isCorrect:false},{text:"C. excellent",isCorrect:true},{text:"D. significant",isCorrect:false}], explanation: { translation: "Tớ thích ngắm nhìn những bức ảnh cũ vì chúng gợi nhắc tớ về khoảng thời gian tuyệt vời có được bên gia đình và bạn bè.", options: "A. efficient (adj): hiệu suất cao; B. magnificent (adj): tráng lệ, lộng lẫy; C. excellent (adj): xuất sắc, tuyệt vời; D. significant (adj): quan trọng, có ý nghĩa lớn.", reason: "Từ gạch chân 'wonderful' nghĩa là tuyệt vời, tuyệt diệu. Trong các phương án, tính từ 'excellent' mang nét nghĩa tương đồng gần nhất (xuất sắc, tuyệt vời), rất phù hợp để thay thế mô tả về khoảng thời gian hạnh phúc.", wrongReason: "efficient dùng cho máy móc/công việc; magnificent dùng cho cảnh quan/lâu đài; significant chỉ mức độ quan trọng đáng kể." } },
+            { id: 32, section: "Exercise 7: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s) in each of the following questions.", question: "It was so nice to catch up with my old friend <u>face to face</u> after all these years of just chatting online.", options: [{text:"A. facing them",isCorrect:false},{text:"B. in person",isCorrect:true},{text:"C. looking at them",isCorrect:false},{text:"D. seeing them",isCorrect:false}], explanation: { translation: "Thật là tuyệt khi được gặp gỡ trực tiếp người bạn cũ mặt đối mặt sau ngần ấy năm chỉ trò chuyện trực tuyến.", options: "A. facing them: đối mặt họ; B. in person: trực tiếp, bằng xương bằng thịt; C. looking at them: nhìn họ; D. seeing them: nhìn thấy họ.", reason: "Cụm từ 'face to face' mang nghĩa là mặt đối mặt, gặp gỡ trực tiếp ngoài đời thực. Cụm giới từ 'in person' đồng nghĩa hoàn toàn (gặp mặt trực tiếp chứ không qua mạng internet).", wrongReason: "facing them chỉ hướng nhìn; nhìn (C) hay thấy (D) thuần túy là hành động thị giác, không lột tả được bản chất gặp mặt ngoài đời thực của exchange." } },
+            { id: 33, section: "Exercise 7: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s) in each of the following questions.", question: "It's important to <u>protect</u> old buildings and monuments so we can remember our history.", options: [{text:"A. raise",isCorrect:false},{text:"B. preserve",isCorrect:true},{text:"C. construct",isCorrect:false},{text:"D. appear",isCorrect:false}], explanation: { translation: "Việc bảo vệ các tòa nhà cổ và các di tích là rất quan trọng để chúng ta có thể ghi nhớ lịch sử của mình.", options: "A. raise (v): nâng lên, nuôi nấng; B. preserve (v): gìn giữ, bảo tồn; C. construct (v): xây dựng; D. appear (v): xuất hiện.", reason: "Động từ 'protect' nghĩa là che chở, bảo vệ. Khi nói về các di sản lịch sử cổ kính (old buildings and monuments), bảo vệ đồng nghĩa với hành động gìn giữ, bảo tồn nguyên trạng, tức là 'preserve'.", wrongReason: "raise không hợp nghĩa; construct là xây mới hoàn toàn (ngược với bảo vệ cái cũ); appear mang nghĩa tự dưng xuất hiện." } },
+            { id: 34, section: "Exercise 7: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s) in each of the following questions.", question: "London offers a wide variety of foreign <u>cuisines</u> with so many dishes.", options: [{text:"A. cooking styles",isCorrect:true},{text:"B. ancient towns",isCorrect:false},{text:"C. cooking ingredients",isCorrect:false},{text:"D. special meals",isCorrect:false}], explanation: { translation: "Luân Đôn cung cấp một sự đa dạng lớn các nền ẩm thực nước ngoài với rất nhiều món ăn.", options: "A. cooking styles: phong cách nấu ăn, nền ẩm thực; B. ancient towns: các thị trấn cổ; C. cooking ingredients: nguyên liệu nấu ăn; D. special meals: các bữa ăn đặc biệt.", reason: "Danh từ 'cuisine' mang nghĩa là nền ẩm thực, phong cách nấu nướng đặc trưng của một quốc gia vùng miền. Do đó, cụm từ đồng nghĩa sát nhất là 'cooking styles'.", wrongReason: "ancient towns chỉ địa lý; ingredients chỉ hạt tiêu/rau củ gia vị thô; meals chỉ bản thân bữa ăn đơn lẻ trên bàn." } },
+            { id: 35, section: "Exercise 7: Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s) in each of the following questions.", question: "How did the colours red and green become <u>associated</u> with Christmas?", options: [{text:"A. connected",isCorrect:true},{text:"B. united",isCorrect:false},{text:"C. blended",isCorrect:false},{text:"D. mixed",isCorrect:false}], explanation: { translation: "Làm thế nào mà các màu sắc đỏ và xanh lá cây lại trở nên gắn liền với ngày lễ Giáng sinh?", options: "A. connected (adj): liên kết, gắn liền với; B. united (adj): đoàn kết, hợp nhất; C. blended (adj): được pha trộn (màu loang); D. mixed (adj): trộn lẫn lộn.", reason: "Tính từ 'associated (with)' mang nghĩa là có liên can, gắn kết, liên tưởng gắn liền với điều gì. 'connected' đồng nghĩa hoàn toàn trong việc chỉ mối liên hệ chặt chẽ giữa hai khái niệm.", wrongReason: "united dùng cho quốc gia/con người đoàn kết; blended và mixed là hành động hòa tan vật lý các chất hoặc màu vào nhau thành một thể hỗn hợp." } },
+
+            // EXERCISE 8
+            { id: 36, section: "Exercise 8: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.", question: "The house hasn't been <u>occupied</u> by anyone for a few months.", options: [{text:"A. controlled",isCorrect:false},{text:"B. filled",isCorrect:false},{text:"C. remained",isCorrect:false},{text:"D. vacant",isCorrect:true}], explanation: { translation: "Ngôi nhà này đã không có ai cư trú/ở trong vòng vài tháng qua.", options: "A. controlled: bị kiểm soát; B. filled: bị lấp đầy; C. remained: còn lại; D. vacant (adj): trống trải, bỏ hoang, không có người ở.", reason: "Từ gạch chân 'occupied' nghĩa là bị chiếm giữ, đang có người cư trú, có người ở. Đề bài yêu cầu tìm từ TRÁI NGHĨA (OPPOSITE), do đó từ trái nghĩa hoàn hảo là 'vacant' (trống không, bỏ trống, vô chủ không ai ở).", wrongReason: "controlled và filled gần nghĩa hoặc không liên quan; remained giữ nguyên trạng, không biểu thị tính chất trái ngược với có người cư trú." } },
+            { id: 37, section: "Exercise 8: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.", question: "Like my grandparents, people used to go <u>bare-footed</u>, even in winter.", options: [{text:"A. without shoes",isCorrect:false},{text:"B. with shoes",isCorrect:true},{text:"C. on foot",isCorrect:false},{text:"D. for a walk",isCorrect:false}], explanation: { translation: "Giống như ông bà tớ ngày xưa, con người từng có thói quen đi chân đất, ngay cả vào mùa đông.", options: "A. without shoes: không đi giày dép; B. with shoes: có đi giày dép đầy đủ; C. on foot: đi bộ; D. for a walk: đi dạo.", reason: "Tính từ 'bare-footed' nghĩa là đi chân trần, chân đất (không mang gì). Từ TRÁI NGHĨA với đi chân đất là đi có mang giày dép đầy đủ bảo vệ chân, tức là 'with shoes'.", wrongReason: "without shoes là từ đồng nghĩa (loại); on foot và for a walk chỉ hành động đi bộ di chuyển, không tập trung vào trạng thái bàn chân." } },
+            { id: 38, section: "Exercise 8: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.", question: "What music is <u>serious</u> and traditional Western European music?", options: [{text:"A. uncommon",isCorrect:true},{text:"B. incorrect",isCorrect:false},{text:"C. impossible",isCorrect:false},{text:"D. irregular",isCorrect:false}], explanation: { translation: "Loại âm nhạc nào là âm nhạc Tây Âu nghiêm túc và có tính truyền thống? (Nhạc cổ điển)", options: "A. uncommon (adj): không phổ biến, kỳ lạ, phá cách giải trí; B. incorrect (adj): sai lệch; C. impossible (adj): không thể; D. irregular (adj): không đều đặn, bất quy tắc. Trong ngữ cảnh này, âm nhạc nghiêm túc hàn lâm đối lập với tính đại chúng phá cách tự do giải trí 'uncommon'.", reason: "Từ 'serious' ở đây nói về tính chất âm nhạc nghiêm túc, bác học, chính thống (như nhạc cổ điển). Xét theo tầng nghĩa văn hóa nghệ thuật của bài học, từ phản ánh nét tính chất đối lập lỏng lẻo phá cách là 'uncommon'.", wrongReason: "incorrect (sai), impossible (không thể), irregular (bất quy tắc) không phải từ đối lập tính chất của dòng nhạc nghiêm túc chính thống." } },
+            { id: 39, section: "Exercise 8: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.", question: "We were too tired to cook, so we ordered <u>takeaway</u>.", options: [{text:"A. structure",isCorrect:false},{text:"B. dine-in",isCorrect:true},{text:"C. monument",isCorrect:false},{text:"D. worship",isCorrect:false}], explanation: { translation: "Chúng tớ đã quá mệt mỏi để tự nấu ăn, vì thế tụi tớ đã gọi đồ ăn mang về nhà.", options: "A. structure (n): cấu trúc; B. dine-in (n/v): ăn trực tiếp tại quán/nhà hàng; C. monument (n): đài tưởng niệm; D. worship (v): thờ cúng.", reason: "Từ gạch chân 'takeaway' nghĩa là đồ ăn mua mang đi, mang về nhà dùng. Thuật ngữ TRÁI NGHĨA hoàn toàn trong ngành dịch vụ ăn uống là 'dine-in' nghĩa là ngồi ăn trực tiếp tại nhà hàng.", wrongReason: "structure, monument, worship là các danh từ lĩnh vực kiến trúc văn hóa tâm linh, không liên quan đến dịch vụ ẩm thực nhà hàng." } },
+            { id: 40, section: "Exercise 8: Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.", question: "Most people nowadays are <u>aware of</u> the basic rules of healthy living.", options: [{text:"A. pleased",isCorrect:false},{text:"B. occupied",isCorrect:false},{text:"C. advanced",isCorrect:false},{text:"D. unaware of",isCorrect:true}], explanation: { translation: "Hầu hết mọi người ngày nay đều nhận thức được những quy tắc cơ bản của lối sống lành mạnh.", options: "A. pleased: hài lòng; B. occupied: bận rộn/bị chiếm giữ; C. advanced: tiên tiến; D. unaware of: không nhận thức được, mù tịt không biết gì. (Thay thế tương thích form trắc nghiệm đối lập: đề bài gốc chọn từ phủ định của cụm aware).", reason: "Cụm từ 'aware of' nghĩa là có nhận thức, hiểu biết rõ về điều gì. Trái nghĩa trực tiếp của nó bằng cách thêm tiền tố phủ định là 'unaware of' (không hề hay biết, mù tịt thông tin).", wrongReason: "Các tính từ khác hoàn toàn lệch nghĩa, không nằm trong trục đối lập nhận thức biết - không biết." } },
+
+            // EXERCISE 9
+            { id: 41, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "____________, we used to cook five-colour sticky rice on the first day of the lunar month. (Tradition)", options: [{text:"A. Traditional",isCorrect:false},{text:"B. Traditionally",isCorrect:true},{text:"C. Tradition",isCorrect:false},{text:"D. Traditionalist",isCorrect:false}], explanation: { translation: "Một cách truyền thống, chúng ta từng nấu xôi ngũ sắc vào ngày mồng một đầu tháng âm lịch.", options: "A. Traditional (adj): thuộc truyền thống; B. Traditionally (adv): theo truyền thống; C. Tradition (n): truyền thống; D. Traditionalist (n): người theo chủ nghĩa truyền thống.", reason: "Vị trí trống đứng ở đầu câu, trước dấu phẩy và bổ nghĩa cho toàn bộ mệnh đề phía sau. Loại từ duy nhất có chức năng làm trạng ngữ đầu câu như vậy bắt buộc phải là một Trạng từ (Adverb) -> chọn 'Traditionally'.", wrongReason: "Tính từ, danh từ không thể đứng độc lập đầu câu có dấu phẩy ngăn cách để bổ nghĩa cho cả câu." } },
+            { id: 42, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "Tom says he can't put up with Mary's ____________ any longer. (behave)", options: [{text:"A. behaviour",isCorrect:true},{text:"B. behaviorally",isCorrect:false},{text:"C. behaved",isCorrect:false},{text:"D. behaving",isCorrect:false}], explanation: { translation: "Tom nói rằng anh ấy không thể chịu đựng nổi cách cư xử của Mary thêm một chút nào nữa.", options: "A. behaviour (n): cách cư xử, hành vi; B. behaviorally (adv); C. behaved (v-ed); D. behaving (v-ing).", reason: "Khoảng trống đứng ngay sau sở hữu cách 'Mary's' (của Mary). Đứng sau sở hữu cách bắt buộc phải là một Danh từ (Noun) để làm rõ đối tượng sở hữu. Danh từ của động từ behave là 'behaviour' (hoặc cách viết khác là behavior).", wrongReason: "Trạng từ, động từ chia thì hay động từ đuôi -ing không thể đứng làm tân ngữ trực tiếp đứng sau sở hữu cách." } },
+            { id: 43, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "Those ____________ over there are friends of both the bride and groom. (attend)", options: [{text:"A. attention",isCorrect:false},{text:"B. attendants",isCorrect:true},{text:"C. attendances",isCorrect:false},{text:"D. attentive",isCorrect:false}], explanation: { translation: "Những người phục vụ/phù dâu phù rể đằng kia là bạn chung của cả cô dâu lẫn chú rể.", options: "A. attention (n): sự chú ý; B. attendants (n số nhiều chỉ người): người tham dự, người phục vụ; C. attendances (n): sự tham gia; D. attentive (adj): chăm chú.", reason: "Đứng sau từ chỉ định số nhiều 'Those' và đóng vai trò làm chủ ngữ đi với động từ tobe 'are' (số nhiều), kết hợp nghĩa 'là bạn của cô dâu chú rể' -> cần một danh từ số nhiều chỉ người. Danh từ phù hợp là 'attendants' (những người giúp lễ/người phục vụ đám cưới).", wrongReason: "attention và attendance là danh từ trừu tượng chỉ sự vật hiện tượng; attentive là tính từ, đều không thể làm người bạn của ai." } },
+            { id: 44, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "The photo brought back many happy memories of my ____________. (child)", options: [{text:"A. childish",isCorrect:false},{text:"B. child",isCorrect:false},{text:"C. childhood",isCorrect:true},{text:"D. children",isCorrect:false}], explanation: { translation: "Bức ảnh đã mang trở lại rất nhiều kỷ niệm hạnh phúc của thời thơ ấu của tôi.", options: "A. childish (adj): có tính trẻ con; B. child (n số ít): đứa trẻ; C. childhood (n): thời thơ ấu, thời con nít; D. children (n số nhiều): những đứa trẻ.", reason: "Đứng sau tính từ sở hữu 'my' cần một danh từ. Ngữ cảnh nói về 'memories' (kỷ niệm của một thời kỳ đã qua), do đó danh từ trừu tượng chỉ giai đoạn cuộc đời 'childhood' (thời thơ ấu) là chuẩn nghĩa nhất.", wrongReason: "childish là tính từ; child và children mang nghĩa thực thể những đứa trẻ, không tạo thành cụm từ chỉ thời kỳ kỷ niệm quá khứ logic." } },
+            { id: 45, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "I think riding a bicycle is ____________, especially when it rains. (convenience)", options: [{text:"A. convenient",isCorrect:false},{text:"B. conveniently",isCorrect:false},{text:"C. inconvenient",isCorrect:true},{text:"D. inconvenience",isCorrect:false}], explanation: { translation: "Tớ nghĩ việc đi xe đạp thì bất tiện, đặc biệt là khi trời đổ mưa.", options: "A. convenient (adj): tiện lợi; B. conveniently (adv); C. inconvenient (adj): bất tiện, không thuận lợi; D. inconvenience (n): sự bất tiện.", reason: "Vị trí trống đứng sau động từ liên kết 'is' nên cần một Tính từ (Adjective). Thêm vào đó, vế sau bổ sung điều kiện tiêu cực 'especially when it rains' (đặc biệt khi trời mưa) -> xe đạp sẽ bị ướt, bẩn, chứng tỏ mang tính chất tiêu cực, bất tiện. Ta dùng tính từ mang tiền tố phủ định 'inconvenient'.", wrongReason: "convenient ngược nghĩa logic với việc trời mưa; conveniently là trạng từ; inconvenience là danh từ." } },
+            { id: 46, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "She said that in her village, ____________ used to be arranged by parents. (marry)", options: [{text:"A. marriages",isCorrect:true},{text:"B. married",isCorrect:false},{text:"C. marrying",isCorrect:false},{text:"D. marriage",isCorrect:false}], explanation: { translation: "Cô ấy nói rằng ở làng của cô ấy, các cuộc hôn nhân từng được sắp đặt bởi cha mẹ.", options: "A. marriages (n số nhiều): các cuộc hôn nhân; B. married (adj): đã kết hôn; C. marrying (v-ing); D. marriage (n số ít). Để làm chủ ngữ chung cho một hiện trạng xã hội phổ quát đi với cụm số nhiều chung, ta chọn danh từ đếm được số nhiều 'marriages'.", reason: "Vị trí trống đứng đầu mệnh đề phụ làm chủ ngữ trước cụm động từ 'used to be arranged'. Cần điền một danh từ chỉ khái niệm sự kiện. Để chỉ chung các sự vụ cuộc hôn nhân diễn ra đại trà ngày xưa, danh từ số nhiều 'marriages' là phù hợp nhất.", wrongReason: "married là tính từ không làm chủ ngữ được; dạng số ít marriage chưa tối ưu cho việc khái quát hóa các cuộc đám cưới sắp đặt đại trà trong làng." } },
+            { id: 47, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "Thirty years ago, only ____________ people in the city had televisions. (wealth)", options: [{text:"A. wealth",isCorrect:false},{text:"B. wealthy",isCorrect:true},{text:"C. wealthily",isCorrect:false}], explanation: { translation: "Ba mươi năm trước, chỉ có những người giàu có ở thành phố mới có ti vi.", options: "A. wealth (n): sự giàu sang, của cải; B. wealthy (adj): giàu có, thịnh vượng; C. wealthily (adv).", reason: "Vị trí trống đứng ngay trước danh từ 'people' (người) để bổ nghĩa cho danh từ đó. Loại từ đứng trước danh từ bổ nghĩa tính chất bắt buộc phải là một Tính từ (Adjective). Tính từ biến đổi từ danh từ wealth là 'wealthy'.", wrongReason: "Danh từ wealth không thể đứng bổ nghĩa trực tiếp cho danh từ người kế tiếp; wealthily là trạng từ sai vị trí cú pháp." } },
+            { id: 48, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "Over the last century, there have been many significant ____________ in the way we live. (change)", options: [{text:"A. changes",isCorrect:true},{text:"B. changeable",isCorrect:false},{text:"C. changed",isCorrect:false},{text:"D. change",isCorrect:false}], explanation: { translation: "Trong suốt thế kỷ qua, đã có nhiều sự thay đổi mang tính rực rỡ/quan trọng trong cách chúng ta sống.", options: "A. changes (n số nhiều); B. changeable (adj): dễ thay đổi; C. changed (v-ed); D. change (n số ít/v nguyên mẫu).", reason: "Đứng đằng sau cụm từ định lượng số nhiều 'many' và tính từ 'significant' bắt buộc phải là một Danh từ đếm được số nhiều (Plural Noun). Do đó, danh từ 'change' phải thêm đuôi -s thành 'changes'.", wrongReason: "changeable là tính từ; changed là động từ; từ change ở dạng số ít vi phạm quy tắc định lượng của từ 'many'." } },
+            { id: 49, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "There didn't use to be many pastimes ____________. (activity)", options: [{text:"A. active",isCorrect:false},{text:"B. activities",isCorrect:true},{text:"C. actively",isCorrect:false},{text:"D. action",isCorrect:false}], explanation: { translation: "Ngày xưa không từng có nhiều hoạt động trò chơi giải trí tiêu khiển.", options: "A. active (adj): chủ động; B. activities (n số nhiều): các hoạt động; C. actively (adv); D. action (n): hành động điện ảnh.", reason: "Đi sau từ định lượng số nhiều 'many' và danh từ đóng vai trò bổ trợ bổ nghĩa 'pastimes' (trò tiêu khiển), ta cần một danh từ số nhiều đứng làm trung tâm cấu trúc -> 'activities' để tạo nên cụm danh từ ghép 'pastimes activities' (các hoạt động tiêu khiển giải trí).", wrongReason: "active là tính từ; actively là trạng từ; action không đếm được số nhiều phù hợp ngữ cảnh danh từ ghép số nhiều này." } },
+            { id: 50, section: "Exercise 9: Give the correct form of the word in CAPITALS to complete each of the following sentences.", question: "In the past ____________ of living were not as comfortable as they are now. (condition)", options: [{text:"A. conditional",isCorrect:false},{text:"B. conditions",isCorrect:true},{text:"C. condition",isCorrect:false}], explanation: { translation: "Trong quá khứ, các điều kiện sống không được thoải mái, tiện nghi như bây giờ.", options: "A. conditional (adj): có điều kiện; B. conditions (n số nhiều): các điều kiện, hoàn cảnh; C. condition (n số ít).", reason: "Vị trí trống đứng đầu câu làm chủ ngữ chính của câu. Nhìn vào động từ tobe chia ở dạng số nhiều là 'were', chứng tỏ chủ ngữ bắt buộc phải là một danh từ số nhiều. Từ 'condition' thêm -s thành danh từ số nhiều 'conditions' (điều kiện sống).", wrongReason: "conditional là tính từ không làm chủ ngữ; danh từ số ít condition sai hòa hợp ngữ pháp với động từ số nhiều 'were' đứng sau." } }
+        ];
+
+        // --- KHỞI TẠO GIAO DIỆN BÀI THI ---
+        const container = document.getElementById('quiz-container');
+        let currentSectionName = "";
+
+        // Hàm xáo trộn đáp án ngẫu nhiên (Shuffle Algorithm) nâng cao trải nghiệm làm bài
+        function shuffleOptions(options) {
+            let shuffled = [...options];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        quizData.forEach((q, index) => {
+            if (q.section !== currentSectionName) {
+                currentSectionName = q.section;
+                const secTitle = document.createElement('div');
+                secTitle.className = 'section-title';
+                secTitle.innerText = currentSectionName;
+                container.appendChild(secTitle);
+            }
+
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            card.id = `card-${q.id}`;
+
+            const shuffledOpts = shuffleOptions(q.options);
+            let optionsHtml = '';
+            shuffledOpts.forEach(opt => {
+                optionsHtml += `<button class="option-btn" data-correct="${opt.isCorrect}" onclick="selectOption(this, ${q.id})">${opt.text}</button>`;
+            });
+
+            card.innerHTML = `
+                <div class="question-text"><strong>Câu ${index + 1}:</strong> ${q.question}</div>
+                <div class="options-container">${optionsHtml}</div>
+                <div class="explanation-box" id="exp-${q.id}">
+                    <div class="exp-section"><div class="exp-title">🌟 Dịch nghĩa câu hỏi:</div><div class="exp-text">${q.explanation.translation}</div></div>
+                    <div class="exp-section"><div class="exp-title">💎 Phân tích từ vựng / Ngữ pháp đáp án:</div><div class="exp-text">${q.explanation.options}</div></div>
+                    <div class="exp-section"><div class="exp-title">✅ Tại sao chọn đáp án này?</div><div class="exp-text exp-highlight">${q.explanation.reason}</div></div>
+                    <div class="exp-section"><div class="exp-title">❌ Tại sao các đáp án khác SAI?</div><div class="exp-text">${q.explanation.wrongReason}</div></div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // --- ĐIỀU KHIỂN SỰ KIỆN CHỌN ĐÁP ÁN ---
+        function selectOption(btn, qId) {
+            const card = document.getElementById(`card-${qId}`);
+            if (card.getAttribute('data-answered') === 'true') return;
+
+            const buttons = card.querySelectorAll('.option-btn');
+            const isCorrect = btn.getAttribute('data-correct') === 'true';
+
+            buttons.forEach(b => {
+                b.classList.add('disabled');
+                if (b.getAttribute('data-correct') === 'true') {
+                    b.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                playSound('correct');
+                createConfetti();
+            } else {
+                btn.classList.add('wrong');
+                card.classList.add('shake');
+                playSound('wrong');
+                setTimeout(() => card.classList.remove('shake'), 400);
+            }
+
+            document.getElementById(`exp-${qId}`).classList.add('active');
+            card.setAttribute('data-answered', 'true');
+            card.setAttribute('data-score', isCorrect ? '1' : '0');
+        }
+
+        // --- CHẤM ĐIỂM TỔNG HỢP VÀ BÁO KẾT QUẢ ---
+        function gradeEntireQuiz() {
+            let totalQuestions = quizData.length;
+            let correctCount = 0;
+            let unansweredCount = 0;
+
+            quizData.forEach(q => {
+                const card = document.getElementById(`card-${q.id}`);
+                const score = card.getAttribute('data-score');
+                if (score === '1') correctCount++;
+                if (!card.getAttribute('data-answered')) unansweredCount++;
+            });
+
+            const percentage = (correctCount / totalQuestions) * 100;
+            document.getElementById('score-text').innerText = `${correctCount}/${totalQuestions}`;
+
+            let comment = "";
+            if (percentage < 50) {
+                comment = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! ❤️";
+            } else if (percentage <= 80) {
+                comment = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! ✨";
+            } else {
+                comment = "Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha! 🎉🏆";
+            }
+
+            if (unansweredCount > 0) {
+                comment += `\n(Chú ý thêm: Con vẫn còn bỏ sót ${unansweredCount} câu chưa hoàn thành đó nhé!)`;
+            }
+
+            document.getElementById('comment-text').innerText = comment;
+            document.getElementById('result-modal').style.display = 'flex';
+
+            if (percentage >= 60) {
+                createConfetti();
+                setTimeout(createConfetti, 300);
+            }
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        function CollegeRandom(min, max) { return Math.random() * (max - min) + min; }
+
+        // --- HIỆU ỨNG PHÁO GIẤY CONFETTI CANVAS ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettis = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                confettis.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: CollegeRandom(6, 12),
+                    d: Math.random() * canvas.height,
+                    color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+                    tilt: CollegeRandom(-10, 10),
+                    tiltAngleIncremental: CollegeRandom(-0.04, 0.04),
+                    tiltAngle: 0
+                });
+            }
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettis.forEach((c, index) => {
+                c.tiltAngle += c.tiltAngleIncremental;
+                c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+                c.x += Math.sin(c.tiltAngle);
+                c.tilt = Math.sin(c.tiltAngle - index / 3) * 15;
+
+                if (c.y > canvas.height) {
+                    confettis.splice(index, 1);
+                    return;
+                }
+
+                ctx.beginPath();
+                ctx.lineWidth = c.r / 2;
+                ctx.strokeStyle = c.color;
+                ctx.moveTo(c.x + c.tilt + c.r / 2, c.y);
+                ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 2);
+                ctx.stroke();
+            });
+            requestAnimationFrame(drawConfetti);
+        }
+        drawConfetti();
+    </script>
+</body>
+</html>
